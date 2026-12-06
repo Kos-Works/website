@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USB-C Power Delivery Analyser | Ivan Kossko</title>
+  <meta name="description" content="An inline 240 W USB-C power meter and passive Power Delivery analyser: custom 4-layer PCB in KiCad, STM32 firmware in C and a 3D-printed enclosure, designed and built from scratch." />
+  <link rel="canonical" href="https://kos-works.github.io/website/projects/usb-pd-analyser.html" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0e1013">
+  <meta name="msapplication-TileColor" content="#0e1013">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ivan Kossko">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="USB-C Power Delivery Analyser | Ivan Kossko">
+  <meta property="og:description" content="An inline 240 W USB-C power meter and passive Power Delivery analyser: custom 4-layer PCB in KiCad, STM32 firmware in C and a 3D-printed enclosure, designed and built from scratch.">
+  <meta property="og:url" content="https://kos-works.github.io/website/projects/usb-pd-analyser.html">
+  <meta property="og:image" content="https://kos-works.github.io/website/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ivan Kossko: things I design, build and break. Engineer and maker portfolio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="USB-C Power Delivery Analyser | Ivan Kossko">
+  <meta name="twitter:description" content="An inline 240 W USB-C power meter and passive Power Delivery analyser: custom 4-layer PCB in KiCad, STM32 firmware in C and a 3D-printed enclosure, designed and built from scratch.">
+  <meta name="twitter:image" content="https://kos-works.github.io/website/assets/social.jpg">
+  <meta name="twitter:image:alt" content="Ivan Kossko: things I design, build and break. Engineer and maker portfolio.">
+  <script>
+    (function(){var r=document.documentElement;var t='dark';
+    try{var s=localStorage.getItem('prefers-theme');if(s==='light'||s==='dark')t=s}catch(e){}
+    r.dataset.theme=t})();
+  </script>
+  <link rel="preload" href="../assets/fonts/Geist-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" as="image" href="../assets/USB-PD-Analyser.webp" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html#top" aria-label="Ivan Kossko, home">Ivan Kossko</a>
+      <nav id="siteNav" aria-label="Primary">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu" hidden>Menu</button>
+        <button class="theme-btn" id="themeToggle" type="button">Light theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="p-hero">
+      <div class="wrap">
+        <nav class="meta crumb" aria-label="Breadcrumb"><a href="../index.html#projects">Projects</a><span aria-hidden="true">/</span><span aria-current="page">USB-C PD Analyser</span></nav>
+        <h1 class="p-title">USB-C Power Delivery Analyser</h1>
+        <div class="p-meta">
+          <span class="meta">Project 08 of 08</span>
+          <ul class="tags" aria-label="Tools and topics"><li>Electronics</li><li>PCB design</li><li>Firmware</li><li>KiCad</li><li>STM32</li><li>USB-C PD</li><li>FreeCAD</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-media">
+      <div class="wrap">
+        <div class="carousel" id="pdCarousel">
+          <figure>
+            <img decoding="async" id="pdSlide" src="../assets/USB-PD-Analyser.webp" alt="Finished USB-C power analyser in its black 3D-printed case, showing live voltage, current and power" />
+            <figcaption id="pdCaption">Finished analyser in its 3D-printed case, showing live readings</figcaption>
+          </figure>
+          <div class="controls">
+            <button type="button" id="pdPrev" aria-label="Previous image">← Prev</button>
+            <span class="status" id="pdStatus" aria-live="polite">1 / 5</span>
+            <button type="button" id="pdNext" aria-label="Next image">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap p-body">
+        <h2>What I did</h2>
+        <ol class="steps">
+          <li>Designed an inline USB-C power meter and passive Power Delivery analyser in KiCad, rated to 48 V and 5 A (240 W), from written requirements through to manufacturing files.</li>
+          <li>Laid out a 60 × 26 mm, 4-layer PCB with Kelvin current sensing, 90 Ω USB pairs and an isolated USB port for PC logging, then had it fabricated and assembled by JLCPCB.</li>
+          <li>Wrote bare-metal C firmware for the STM32 microcontroller that shows live voltage, current and power on the display and passively decodes the Power Delivery messages.</li>
+          <li>Brought the board up without a debugger by flashing over the chip’s USB bootloader; two independent current measurements agree within about 1 %.</li>
+          <li>Designed a two-part 3D-printed enclosure in FreeCAD, glued together, with a pinhole for pressing the button.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="wrap">
+        <div class="section-head"><h2>Project overview</h2><span class="meta">PDF</span></div>
+        <div class="pdf-embed">
+          <object data="../assets/usb-pd-analyser-overview.pdf#view=FitH" type="application/pdf">
+            <p>Your browser can't display PDFs inline. <a class="link" href="../assets/usb-pd-analyser-overview.pdf">Download the project overview</a>.</p>
+          </object>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="../assets/usb-pd-analyser-overview.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="wrap"><a class="btn btn--primary" href="../index.html#contact" data-cta="get-in-touch">Get in touch</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More projects">
+      <a href="printer-upgrades.html" rel="prev"><span class="meta">Previous project</span><strong>3D Printer Upgrades</strong></a>
+      <a href="night-vision.html" rel="next"><span class="meta">Next project</span><strong>Night Vision System</strong></a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Ivan Kossko. All rights reserved.</p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+  <script>
+  // --- USB-C PD Analyser carousel ---
+    (function(){
+      const slides = [
+        {src: "../assets/USB-PD-Analyser.webp", alt: "Finished USB-C power analyser in its black 3D-printed case, showing live voltage, current and power", cap: "Finished analyser in its 3D-printed case, showing live readings"},
+        {src: "../assets/USB-PD-Bare-PCB.webp", alt: "Bare black 4-layer PCB with gold pads, before assembly", cap: "Bare 4-layer PCB (from fab)"},
+        {src: "../assets/USB-PD-Assembled-PCB.webp", alt: "Assembled PCB with three USB-C connectors, microcontroller and isolator", cap: "Assembled PCB, as received from JLCPCB"},
+        {src: "../assets/USB-PD-Bench-12W.webp", alt: "Board on the bench wired to its display, reading 9.29 V, 1.40 A, 12.98 W", cap: "Bench test: 9 V PD passing through to a phone at 12.98 W"},
+        {src: "../assets/USB-PD-Bench-15W.webp", alt: "Bench test with the display reading 9.39 V, 1.66 A, 15.6 W", cap: "Bench test at 15.6 W: both current paths agree within 1 %"}
+      ];
+      const img = document.getElementById('pdSlide');
+      const cap = document.getElementById('pdCaption');
+      const status = document.getElementById('pdStatus');
+      const prev = document.getElementById('pdPrev');
+      const next = document.getElementById('pdNext');
+      let i = 0;
+      function render(){
+        const s = slides[i];
+        img.src = s.src;
+        img.alt = s.alt;
+        cap.textContent = s.cap;
+        status.textContent = (i+1) + " / " + slides.length;
+      }
+      function go(d){
+        i = (i + d + slides.length) % slides.length;
+        render();
+      }
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
